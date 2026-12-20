@@ -1,0 +1,14 @@
+.gradle/
+.idea/
+local.properties
+build/
+app/build/
+*.keystore
+ScreenLens-source.zip
+.signing/
+*.jks
+*.p12
+*.apk
+*.aab
+.env
+.env.*

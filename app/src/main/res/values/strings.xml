@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="service_description">Screen Lens делает один снимок экрана только по вашей команде. Использует его для локального теста, явной передачи через меню Android или отправки через подключённый аккаунт ChatGPT либо выбранный вами API. Содержимое экрана не считывается постоянно.</string>
+    <style name="AppTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">#F1313A</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">#050505</item>
+        <item name="android:navigationBarColor">#050505</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowBackground">#050505</item>
+    </style>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.ray.screenlens">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <application android:label="Screen Lens" android:icon="@drawable/icon" android:theme="@style/AppTheme" android:allowBackup="false" android:usesCleartextTraffic="false" android:supportsRtl="true">
+        <activity android:name=".MainActivity" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity android:name=".PracticeActivity" android:exported="false" />
+        <activity android:name=".FloatingButtonActivity" android:exported="false" />
+        <activity android:name=".PositionActivity" android:exported="false" />
+        <activity android:name=".ProviderActivity" android:exported="false" />
+        <activity android:name=".AppearanceSettings" android:exported="false" />
+        <activity android:name=".ShortcutActivity" android:exported="false" />
+        <activity android:name=".PromptActivity" android:exported="false" />
+        <provider android:name=".CaptureProvider" android:authorities="com.ray.screenlens.capture" android:exported="false" android:grantUriPermissions="true" />
+        <service android:name=".LensService" android:label="Screen Lens — захват по запросу" android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" android:exported="true">
+            <intent-filter><action android:name="android.accessibilityservice.AccessibilityService" /></intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/lens_service" />
+        </service>
+    </application>
+</manifest>
