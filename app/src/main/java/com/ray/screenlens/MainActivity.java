@@ -60,7 +60,7 @@ public final class MainActivity extends SettingsPage {
         rule(page);
         keys=row(page,"Кнопки и жесты","","key",()->open(ShortcutActivity.class));
         rule(page);
-        row(page,"О приложении","0.1.0 alpha","info",this::showAbout);
+        row(page,"О приложении","0.1.1 alpha","info",this::showAbout);
     }
     private void access(){startActivity(new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS));}
     private void refreshAccess(){
@@ -80,7 +80,7 @@ public final class MainActivity extends SettingsPage {
     }
     @Override protected void onPause(){timer.removeCallbacks(check);super.onPause();}
     private void showAbout() {
-        new AlertDialog.Builder(this).setTitle("Screen Lens · 0.1.0 alpha")
+        new AlertDialog.Builder(this).setTitle("Screen Lens · 0.1.1 alpha")
             .setMessage("Захват экрана выполняется по запросу. В автоматических режимах снимок передаётся выбранному сервису для анализа. Снимок может содержать личные данные.")
             .setNeutralButton("Лицензия шрифта", (dialog, index) -> showFontLicense())
             .setPositiveButton("Закрыть", null).show();

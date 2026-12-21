@@ -25,6 +25,7 @@ final class ChatGptClient {
 
     static volatile String signInStatus = "";
     static volatile boolean signingIn;
+    static final SignInNetwork signInNetwork = new SignInNetwork();
     private final Config config;
 
     ChatGptClient(Config config) { this.config = config; }
@@ -168,10 +169,17 @@ final class ChatGptClient {
                         reply(socket, "400 Bad Request", "Incomplete registration.");
                         throw new IllegalStateException("OpenAI не вернул регистрацию приложения.");
                     }
-                    reply(socket, "200 OK", "Authorization received. Return to Screen Lens to finish.");
-                    JSONObject tokens = token(form("grant_type", "authorization_code", "client_id", issued,
-                        "code", code, "code_verifier", verifier, "redirect_uri", redirect, "resource", API));
-                    JSONObject identity = verifyIdToken(tokens.getString("id_token"), issued, nonce);
+                    reply(socket, "200 OK", "Код получен. Вернитесь в Screen Lens сейчас, чтобы завершить вход.");
+                    socket.close();
+                    listener.close();
+                    final String clientId = issued;
+                    String request = form("grant_type", "authorization_code", "client_id", clientId,
+                        "code", code, "code_verifier", verifier, "redirect_uri", redirect, "resource", API);
+                    JSONObject tokens = signInNetwork.run("Подключение к OpenAI",
+                        () -> token(request), message -> signInStatus = message);
+                    JSONObject identity = signInNetwork.run("Проверка аккаунта",
+                        () -> verifyIdToken(tokens.getString("id_token"), clientId, nonce),
+                        message -> signInStatus = message);
                     if (previous != null && !previous.getString("subject").equals(identity.getString("sub")))
                         throw new IllegalStateException("Для другого аккаунта требуется отдельное подключение.");
                     JSONObject record = saveTokenFields(new JSONObject(), tokens)
@@ -192,7 +200,7 @@ final class ChatGptClient {
     }
 
     private static void reply(Socket socket, String status, String message) throws IOException {
-        byte[] body = ("<!doctype html><meta charset=utf-8><title>Screen Lens</title><h2>Screen Lens</h2><p>" +
+        byte[] body = ("<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Screen Lens</title><h2>Screen Lens</h2><p>" +
             message + "</p>").getBytes(StandardCharsets.UTF_8);
         OutputStream out = socket.getOutputStream();
         out.write(("HTTP/1.1 " + status + "\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: " +

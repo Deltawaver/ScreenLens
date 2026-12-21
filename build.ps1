@@ -30,7 +30,7 @@ $Resourcesмяу=Join-Path $Buildмяу 'res.zip'
 & "$Toolsмяу\aapt2.exe" compile --dir "$Srcмяу\res" -o $Resourcesмяу
 Check-Exit
 $ApkUnsignedмяу=Join-Path $Buildмяу 'unsigned.apk'
-& "$Toolsмяу\aapt2.exe" link -I $Jarмяу --manifest "$Srcмяу\AndroidManifest.xml" --min-sdk-version 30 --target-sdk-version 36 --version-code 1 --version-name 0.1.0 -o $ApkUnsignedмяу $Resourcesмяу
+& "$Toolsмяу\aapt2.exe" link -I $Jarмяу --manifest "$Srcмяу\AndroidManifest.xml" --min-sdk-version 30 --target-sdk-version 36 --version-code 2 --version-name 0.1.1 -o $ApkUnsignedмяу $Resourcesмяу
 Check-Exit
 $Sourcesмяу=@(Get-ChildItem -LiteralPath "$Srcмяу\java" -Recurse -Filter '*.java' | Select-Object -ExpandProperty FullName)
 & "$Javaмяу\bin\javac.exe" --release 17 -encoding UTF-8 -classpath $Jarмяу -d $Classesмяу @Sourcesмяу

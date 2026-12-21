@@ -38,8 +38,8 @@ abstract class SettingsPage extends Activity {
         setContentView(root);
     }
 
-    @Override protected void onResume() { super.onResume(); LensService.setFloatingSettingsOpen(true); }
-    @Override protected void onPause() { LensService.setFloatingSettingsOpen(false); super.onPause(); }
+    @Override protected void onResume() { super.onResume(); ChatGptClient.signInNetwork.resumed(); LensService.setFloatingSettingsOpen(true); }
+    @Override protected void onPause() { ChatGptClient.signInNetwork.paused(); LensService.setFloatingSettingsOpen(false); super.onPause(); }
 
     void open(Class<?> screen) { startActivity(new Intent(this,screen)); }
     void toast(String message) { Toast.makeText(this,message,Toast.LENGTH_SHORT).show(); }
